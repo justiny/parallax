@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#060b16" />
+    <title>Parallax — A journey through scale</title>
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="preload" href="/maps/alps.png" as="image" fetchpriority="low" crossorigin="anonymous" />
+  </head>
+  <body>
+    <canvas id="space" aria-label="Interactive flight from Earth to the observable universe"></canvas>
+    <div id="labels"></div>
+    <div id="shade"></div>
+    <main>
+      <header>
+        <div id="brand"><img src="/mark.svg" alt="" />Parallax</div>
+        <div class="utilities">
+          <button
+            class="round glass"
+            id="audio"
+            aria-label="Enable sound"
+            aria-pressed="false"
+            title="Enable sound"
+          >
+            <svg viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4" /></svg>
+          </button>
+          <button class="round glass" id="help" aria-label="Flight controls" title="Flight controls (?)">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 8.2a4 4 0 1 1 6 3.5c-1.5.85-2 1.4-2 3.1" />
+              <circle cx="12" cy="19.5" r="1.12" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <button class="round glass" id="full" aria-label="Enter fullscreen" title="Enter fullscreen">
+            <svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+          </button>
+        </div>
+      </header>
+      <nav id="scale" aria-label="Journey destinations"></nav>
+      <footer>
+        <div id="readout">
+          <div class="overline" id="measure">Altitude</div>
+          <div class="value"><span id="amount"></span><span id="unit"></span></div>
+        </div>
+        <div id="flight" class="glass">
+          <button id="prev" title="Previous scale" aria-label="Previous scale">
+            <svg viewBox="0 0 24 24"><path d="M5 5v14M18 6 9 12l9 6Z" fill="currentColor" /></svg>
+          </button>
+          <button id="play" aria-label="Pause flight">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path id="playIcon" d="M6 5h4v14H6zM14 5h4v14h-4z" />
+            </svg>
+          </button>
+          <button id="next" title="Next scale" aria-label="Next scale">
+            <svg viewBox="0 0 24 24"><path d="M19 5v14M6 6l9 6-9 6Z" fill="currentColor" /></svg>
+          </button>
+          <i></i>
+          <button id="rate" title="Flight speed" aria-label="Flight speed" aria-expanded="false">
+            <span id="rateText">1×</span>
+            <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
+          </button>
+          <div id="speeds" class="glass" hidden></div>
+        </div>
+        <div id="hints">
+          <span
+            ><svg viewBox="0 0 24 24">
+              <rect x="5.5" y="2" width="13" height="20" rx="6.5" />
+              <path d="M12 6v4" /></svg
+            >Scroll to fly</span
+          >
+          <span
+            ><svg viewBox="0 0 24 24">
+              <path d="M12 2v20M2 12h20M9 5l3-3 3 3M19 9l3 3-3 3M15 19l-3 3-3-3M5 15l-3-3 3-3" /></svg
+            >Drag to look</span
+          >
+        </div>
+      </footer>
+    </main>
+    <dialog class="glass" id="guide">
+      <button class="round" id="close" aria-label="Close controls">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></svg>
+      </button>
+      <h1>Flight controls</h1>
+      <p>Follow the ascent or drag to steer freely. Select a name in space to fly toward it.</p>
+      <dl>
+        <div>
+          <dt>Forward / back</dt>
+          <dd>Scroll or <kbd>W</kbd> <kbd>S</kbd></dd>
+        </div>
+        <div>
+          <dt>Look around</dt>
+          <dd>Drag or arrow keys</dd>
+        </div>
+        <div>
+          <dt>Move sideways</dt>
+          <dd><kbd>A</kbd> <kbd>D</kbd></dd>
+        </div>
+        <div>
+          <dt>Move up / down</dt>
+          <dd><kbd>R</kbd> <kbd>F</kbd></dd>
+        </div>
+        <div>
+          <dt>Roll</dt>
+          <dd><kbd>Q</kbd> <kbd>E</kbd></dd>
+        </div>
+        <div>
+          <dt>Play / pause ascent</dt>
+          <dd><kbd>Space</kbd></dd>
+        </div>
+        <div>
+          <dt>Return to Earth</dt>
+          <dd><kbd>Home</kbd></dd>
+        </div>
+        <div>
+          <dt>Hide controls</dt>
+          <dd><kbd>H</kbd></dd>
+        </div>
+      </dl>
+      <p>
+        Pinch to fly on touchscreens. Choose a point on the scale to visit it, or press play to resume
+        the outward journey.
+      </p>
+      <button id="home">Return to Earth</button>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

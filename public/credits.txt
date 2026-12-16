@@ -1,0 +1,20 @@
+PARALLAX
+Terrain, maps and software
+
+Elevation data from Mapzen Terrain Tiles, via the AWS Open Data Registry.
+Elevation sources include SRTM data courtesy of NASA, NGA, the U.S. Geological Survey and ETOPO1.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+The Alps elevation field is sampled from Terrarium tiles. Lighting and shading are derived in scripts/terrain.py.
+
+Earth day, night and cloud/relief maps and the Moon texture via the Three.js examples.
+https://threejs.org/examples/textures/planets/
+https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets
+
+Planet, Sun and Milky Way maps by Solar System Scope (CC BY 4.0).
+https://www.solarsystemscope.com/textures/
+https://creativecommons.org/licenses/by/4.0/
+Maps are projected and lit by shaders. Stellar colors are illustrative.
+
+Three.js is available under the MIT License. See licenses/three.txt.
+Inter is available under the SIL Open Font License. See licenses/Inter.txt.

@@ -1,0 +1,14 @@
+node_modules
+dist
+scratch
+library-files
+shared
+.wrangler
+.dev.vars*
+.env*
+*.secrets.json
+
+# Generated packages and local credentials
+/Parallax.html
+/*.zip
+*-login.txt
