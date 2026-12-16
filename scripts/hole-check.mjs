@@ -21,6 +21,13 @@ try {
     const { hole } = await import(moduleURL)
     if (!hole.active) throw Error('Not in black hole mode')
     window.hole = hole
+    hole.enter(true)
+    hole.update(12)
+    hole.wheel(200)
+    hole.update(0.1)
+    if (!hole.guided || hole.r >= 14) throw Error('Guided zoom failed')
+    document.querySelector('#fall').click()
+    if (hole.guided || !hole.plunging) throw Error('Did not branch into free fall')
     hole.stop()
     hole.r = 14
   })

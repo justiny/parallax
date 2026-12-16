@@ -1,3 +1,4 @@
+import { audio } from './sound'
 import { hole, bindHole } from './hole'
 import { AU, LIMIT, LY, clamp } from './common'
 import { Flight } from './flight'
@@ -27,38 +28,6 @@ function measure(distance: number) {
   return [n >= 100 || unit === 'm' ? num.format(n) : n.toFixed(n >= 10 ? 1 : 2), unit]
 }
 
-// Optional soft, slowly beating chords. Audio is created only after an explicit click.
-function audio() {
-  let ctx: AudioContext, volume: GainNode
-  let enabled = false
-  $('audio').onclick = () => {
-    if (!ctx) {
-      ctx = new AudioContext()
-      volume = ctx.createGain()
-      volume.gain.value = 0
-      volume.connect(ctx.destination)
-      ;[73.42, 110, 146.83, 147.12, 220.1, 277.18, 329.63, 440.5].forEach((freq, i) => {
-        const tone = ctx.createOscillator(),
-          gain = ctx.createGain()
-        tone.frequency.value = freq
-        gain.gain.value = 0.063 / (1 + i * 0.48)
-        const slow = ctx.createOscillator(),
-          depth = ctx.createGain()
-        slow.frequency.value = 0.022 + i * 0.0037
-        depth.gain.value = gain.gain.value * 0.87
-        slow.connect(depth).connect(gain.gain)
-        slow.start()
-        tone.connect(gain).connect(volume)
-        tone.start()
-      })
-    }
-    void ctx.resume()
-    enabled = !enabled
-    volume.gain.setTargetAtTime(enabled ? 0.74 : 0, ctx.currentTime, enabled ? 0.9 : 0.19)
-    $('audio').setAttribute('aria-pressed', String(enabled))
-    title($('audio'), enabled ? 'Mute sound' : 'Enable sound')
-  }
-}
 export function controls(f: Flight, canvas: HTMLCanvasElement) {
   bindHole()
   const buttons = stops.map(({ name }, i) => {
@@ -125,7 +94,7 @@ export function controls(f: Flight, canvas: HTMLCanvasElement) {
   document.addEventListener('pointerdown', (e) => {
     if (!(e.target as Element).closest('#rate,#speeds')) speedMenu(false)
   })
-  audio()
+  const updateAudio = audio()
   $('full').onclick = async () => {
     if (document.fullscreenElement) await document.exitFullscreen()
     else if (document.fullscreenEnabled)
@@ -185,6 +154,7 @@ export function controls(f: Flight, canvas: HTMLCanvasElement) {
     f.wheel(clamp(e.deltaY * (e.deltaMode === 1 ? 22 : e.deltaMode === 2 ? 300 : 1), -420, 420))
   }
   window.addEventListener('keydown', (e) => {
+    if (e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return
     if (hole.active || e.altKey || e.metaKey || e.ctrlKey || guide.open || intro.open) return
     if (
       e.code === 'Space' &&
@@ -222,16 +192,28 @@ export function controls(f: Flight, canvas: HTMLCanvasElement) {
   })
   window.onkeyup = (e) => f.key(e.code, false)
   window.onblur = () => f.blur()
+  const galaxy = stops.find((stop) => stop.name === 'Milky Way')!.at
+  let tourReady = true
   let wasPlaying: boolean | undefined,
     last = -1,
     lastTarget: number | null = null
   return (dt: number) => {
-    hole.update(dt)
+    hole.update(dt, f.rate)
+    updateAudio()
     if (hole.active) {
       f.blur()
       return
     }
-    if (!guide.open && !intro.open) f.update(dt)
+    if (!guide.open && !intro.open) {
+      if (f.height < galaxy * 0.95) tourReady = true
+      const approaching = f.playing && f.height <= galaxy * 1.001
+      f.update(dt)
+      if (approaching && tourReady && f.height >= galaxy) {
+        tourReady = false
+        hole.enter(true)
+        return
+      }
+    }
     if (f.moving !== wasPlaying) {
       title($('play'), f.moving ? 'Pause flight' : 'Play ascent')
       $('playIcon').setAttribute(

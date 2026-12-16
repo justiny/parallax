@@ -1,6 +1,6 @@
 # Parallax
 
-Parallax is an interactive WebGL 2 flight from a ridge in the French Alps to the edge of the observable universe. The opening dialog shows the original prompt and how the experience was built. Choose **Begin flight** to dismiss it. Reopen it from the flight controls (?) at any time. The guided flight starts about 255 m above the terrain at 2,675 m above sea level. It takes about two minutes at normal speed. Browsers requesting reduced motion start paused.
+Parallax is an interactive WebGL 2 flight from a ridge in the French Alps to the edge of the observable universe. The opening dialog shows the original prompt and how the experience was built. Choose **Begin flight** to dismiss it. Reopen it from the flight controls (?) at any time. The guided flight starts about 255 m above the terrain at 2,675 m above sea level. It takes about two and a half minutes at normal speed. Browsers requesting reduced motion start paused.
 
 ## Open without a server
 
@@ -26,7 +26,9 @@ With Node.js 22.12 or newer, run `npm ci`, then `npm run dev` and open [the loca
 | Home / End | Return to the launch site or fly to the observable limit. |
 | H / ? | Hide the interface or open the controls guide. |
 
-At the end of the outward journey, play starts a return flight. The speed selector covers 0.25× to 4×. The optional ambient sound starts muted.
+At the end of the outward journey, play starts a return flight. The speed selector covers 0.25× to 4×. Choose a soundtrack before launch or use the waveform button during either flight. **Drift** layers slowly changing chords and **Glass** plays a stereo bell melody. Each can play alone or with suit audio. **Suit only** and **Silence** are also available.
+
+The suit mix imagines sounds inside a pressurized helmet. Air circulation, breathing and a double heartbeat accompany an instrument tone that pans and shifts in pitch with a modeled patch of orbiting gas. Vacuum carries no external sound. The Web Audio score is generated locally and begins on user interaction.
 
 ## Rendering
 
@@ -63,11 +65,13 @@ OpenAI Codex, powered by GPT-6, built Parallax in a Codex Cloud workspace runnin
 
 ## Sagittarius A*
 
-Choose **Black hole** in the introduction or toolbar, or select **Sagittarius A*** at the center of the Milky Way. This optional excursion pauses the original journey. The approach settles into a hover at 14 horizon radii. The camera pans as the shadow grows to keep its edge in view.
+At the Milky Way, guided playback flies toward Sagittarius A*, orbits once and continues to the Local Group. The flyby lasts 34 seconds at 1×. Drag to change the view, scroll to adjust distance, choose **Continue** to depart early or **Free fall** to dive. Space takes over in a hover.
+
+For an independent visit, choose **Black hole** in the introduction or toolbar, or select **Sagittarius A*** at the center of the Milky Way. The approach settles into a hover at 14 horizon radii. The camera pans as the shadow grows to keep its edge in view.
 
 Drag to orbit or toggle **Look around** to turn in place. Scroll, pinch, press W/S or hold +/− to approach or retreat. A/D and R/F change the orbit. The arrow keys turn the view. Press Space to hover. Set Doppler beaming to 1× for the full effect or lower it to compare the two sides of the disk. H hides the interface.
 
-**Free fall** switches to an infalling observer. You can still hover or retreat until the radius reaches 1 Rₛ. Holding W all the way in also triggers the plunge. Inside the horizon you can turn but cannot stop or reverse. After the fade, replay the encounter or exit to the paused journey.
+**Free fall** switches to an infalling observer. You can still hover or retreat until the radius reaches 1 Rₛ. Outside the guided flyby, holding W all the way in also triggers the plunge. Inside the horizon you can turn but cannot stop or reverse. After the fade, replay the encounter or exit to the paused journey.
 
 ### Model and limits
 
@@ -75,4 +79,4 @@ The simulation assumes a non-spinning black hole of 4.3 million solar masses. It
 
 The disk uses circular orbital velocities, a frequency shift for the observer and emitter, and fourth-power bolometric beaming with illustrative colors. The camera orbit is a sequence of viewpoints. Disk motion and the exterior descent are accelerated. The final radial plunge follows free fall from rest at infinity, with roughly 28 seconds of simulated proper time inside the horizon. The interior is a theoretical extrapolation that fades out before the singularity.
 
-Run `node scripts/hole-check.mjs` against the Vite development server to test the encounter, including the one-way crossing. Use `TEST_URL` to specify a different development port.
+Run `node scripts/tour-check.mjs` to verify guided playback and all six audio settings. Run `node scripts/hole-check.mjs` against the Vite development server to test the encounter, including the one-way crossing. Use `TEST_URL` to specify a different development port.

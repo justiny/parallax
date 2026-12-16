@@ -30,9 +30,9 @@
           <button
             class="round glass"
             id="audio"
-            aria-label="Enable sound"
+            aria-label="Sound options"
             aria-pressed="false"
-            title="Enable sound"
+            title="Sound options"
           >
             <svg viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4" /></svg>
           </button>
@@ -91,9 +91,19 @@
       <header>
         <button class="glass" id="leave">Journey</button>
         <div id="identity">Sagittarius A*<small>Milky Way · 4.3 million suns</small></div>
-        <button id="look" class="glass" aria-pressed="false" title="Switch between orbit and free look">
-          Look around
-        </button>
+        <div class="utilities">
+          <button class="glass" id="helmet" aria-label="Sound options">
+            <svg viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4" /></svg>
+          </button>
+          <button
+            id="look"
+            class="glass"
+            aria-pressed="false"
+            title="Switch between orbit and free look"
+          >
+            Look around
+          </button>
+        </div>
       </header>
       <div id="finish" hidden>End of flight<button class="glass" id="again">Fly again</button></div>
       <footer>
@@ -115,12 +125,20 @@
         /></label>
       </footer>
     </section>
+    <aside id="mix" class="glass" hidden>
+      <label class="sound-row">Soundtrack<select id="live-sound"></select></label>
+      <label class="sound-row"
+        >Volume<input id="volume" type="range" min="0" max="1" step=".01" value=".6"
+      /></label>
+      <p>Suit audio blends breathing, a heartbeat and filtered air with a tone that tracks the disk.</p>
+    </aside>
     <dialog id="intro" class="glass" aria-labelledby="intro-title" aria-describedby="description">
       <div class="intro-copy">
         <h1 id="intro-title"><img src="/mark.svg" alt="" width="36" height="36" />Parallax</h1>
         <p id="description">
-          Fly from the French Alps to the edge of the observable universe in about two minutes. Follow
-          the guided ascent or take a detour to the black hole at the center of the Milky Way.
+          Fly from the French Alps to the edge of the observable universe in about two and a half
+          minutes. Follow the guided ascent through an orbit of the Milky Way’s black hole, or steer your
+          own course.
         </p>
         <p>
           OpenAI Codex built this experience with GPT-6 in a cloud workspace. The flight illustrates
@@ -156,6 +174,7 @@
           </p>
         </blockquote>
       </div>
+      <label class="sound-row">Soundtrack<select id="intro-sound"></select></label>
       <div id="routes">
         <button id="enter" autofocus>
           Begin flight

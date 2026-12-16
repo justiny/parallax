@@ -806,7 +806,7 @@ body:has(#intro[open]) :is(main, #labels) {
   font-weight: 530;
 }
 #tips {
-  margin-top: 11px;
+  margin-top: 7px;
 }
 #optics {
   font-size: 12px;
@@ -865,6 +865,11 @@ body:has(#intro[open]) :is(main, #labels) {
     font-size: 10px;
   }
 }
+@media (min-height: 481px) {
+  #encounter footer {
+    bottom: max(36px, var(--bottom), env(safe-area-inset-bottom));
+  }
+}
 @media (max-height: 480px) {
   #identity {
     top: 0;
@@ -910,5 +915,75 @@ body:has(#intro[open]) :is(main, #labels) {
   }
   #phase {
     letter-spacing: 0.09em;
+  }
+}
+.sound-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 14px;
+  flex: none;
+}
+.sound-row select {
+  font: inherit;
+  background: #142339;
+  color: white;
+  padding: 8px 10px;
+  border: 1px solid #fff4;
+  border-radius: 16px;
+  cursor: pointer;
+}
+#mix {
+  position: fixed;
+  z-index: 10;
+  top: calc(max(24px, 4.1vh) + 55px);
+  right: var(--margin);
+  padding: 20px;
+  width: min(300px, 90vw);
+  background: #091121ee;
+  border-radius: 22px;
+}
+#mix p {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: #c0cfe0;
+  line-height: 1.5;
+}
+#mix .sound-row + .sound-row {
+  margin-top: 14px;
+}
+#volume {
+  accent-color: #c8e5ff;
+  width: 135px;
+}
+#encounter #helmet {
+  padding: 0;
+  width: 42px;
+}
+#helmet[aria-pressed='true'] {
+  background: #ffffff29;
+}
+#encounter header {
+  min-height: 42px;
+}
+#encounter .utilities {
+  margin-left: auto;
+}
+@media (max-width: 650px) {
+  #identity {
+    top: 56px;
+  }
+}
+@media (max-height: 670px) {
+  .intro-copy {
+    display: block;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  #intro blockquote {
+    max-height: none;
+    overflow: visible;
+    margin-top: 10px;
   }
 }

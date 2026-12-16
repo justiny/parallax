@@ -1,3 +1,4 @@
+import { galaxies } from './atlas'
 import { hole, lens } from './hole'
 import * as T from 'three'
 import { turbulence } from './common'
@@ -19,6 +20,11 @@ export function startScene(canvas: HTMLCanvasElement, flight: Flight, input: (dt
   const cosmos = deepSpace(scene)
   const planets = solar(scene, flight)
   let resolution = software ? 0.84 : 1
+  const core = galaxies[0].pos
+  const eye = new T.Vector3(),
+    up = new T.Vector3(),
+    turn = new T.Quaternion(),
+    view = new T.Matrix4()
   let lensMode = false
   function resize() {
     camera.aspect = innerWidth / innerHeight
@@ -79,7 +85,9 @@ export function startScene(canvas: HTMLCanvasElement, flight: Flight, input: (dt
       const target = Math.min(
         0.7,
         Math.sqrt(
-          (hole.auto || hole.plunging || performance.now() - lastInput < 700 ? 36000 : 150000) /
+          (hole.guided || hole.auto || hole.plunging || performance.now() - lastInput < 700
+            ? 36000
+            : 150000) /
             (innerWidth * innerHeight)
         )
       )
@@ -90,7 +98,14 @@ export function startScene(canvas: HTMLCanvasElement, flight: Flight, input: (dt
     }
     if (hole.alpha < 1) {
       terrain(flight.position, time)
-      cosmos(flight.position, pixels * renderer.getPixelRatio())
+      eye.copy(flight.position)
+      if (hole.zoom > 0) {
+        up.set(0, 1, 0).applyQuaternion(flight.rotation)
+        turn.setFromRotationMatrix(view.lookAt(eye, core, up))
+        camera.quaternion.slerp(turn, Math.min(1, hole.zoom * 2))
+        eye.lerp(core, 1 - Math.exp(-5 * hole.zoom))
+      }
+      cosmos(eye, pixels * renderer.getPixelRatio())
       planets(camera, pixels)
       renderer.render(scene, camera)
     }
