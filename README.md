@@ -1,6 +1,6 @@
 # Parallax
 
-Parallax is an interactive WebGL 2 flight from a ridge in the French Alps to the edge of the observable universe. The guided flight starts about 255 m above the terrain at 2,675 m above sea level. It takes about two minutes at normal speed. Browsers requesting reduced motion start paused.
+Parallax is an interactive WebGL 2 flight from a ridge in the French Alps to the edge of the observable universe. The opening dialog shows the original prompt and how the experience was built. Choose **Begin flight** to dismiss it. Reopen it from the flight controls (?) at any time. The guided flight starts about 255 m above the terrain at 2,675 m above sea level. It takes about two minutes at normal speed. Browsers requesting reduced motion start paused.
 
 ## Open without a server
 

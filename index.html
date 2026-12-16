@@ -76,6 +76,51 @@
         </div>
       </footer>
     </main>
+    <dialog id="intro" class="glass" aria-labelledby="intro-title" aria-describedby="description">
+      <div class="intro-copy">
+        <h1 id="intro-title"><img src="/mark.svg" alt="" width="36" height="36" />Parallax</h1>
+        <p id="description">
+          Fly from the French Alps to the edge of the observable universe in about two minutes. Follow
+          the guided ascent or steer your own course.
+        </p>
+        <p>
+          OpenAI Codex built this experience with GPT-6 in a cloud workspace. The flight illustrates
+          cosmic scale. Planet positions and distant galaxies are artistic approximations.
+        </p>
+        <h2 id="prompt-title">Original prompt</h2>
+        <blockquote tabindex="0" aria-labelledby="prompt-title">
+          <p>
+            Build a real-time, first-person 3D experience that moves continuously from Earth's surface to
+            the edge of the observable universe, with no cuts or loading screens.
+          </p>
+          <p>
+            <strong>Ascent.</strong> The camera starts near the ground and rises. The sky shifts from
+            blue to black as the air thins, using Rayleigh and Mie scattering. The horizon begins to
+            curve. A thin blue line of atmosphere appears along Earth's edge. Clouds, city lights, and
+            the day/night boundary are visible below.
+          </p>
+          <p>
+            <strong>Scale.</strong> Pulling back reveals Earth as a globe, then the Moon, the solar
+            system, nearby stars, the Milky Way, the Local Group, and the cosmic web. Each scale
+            crossfades into the next.
+          </p>
+          <p>
+            <strong>Control.</strong> The user has six degrees of freedom. Scroll or W/S moves forward
+            and back, and drag looks around. Speed is proportional to distance from the nearest object,
+            so movement feels consistent at every scale. Motion has inertia and eases to a stop. Choosing
+            an object gently curves the path toward it. The user can reverse at any time and return to
+            Earth.
+          </p>
+          <p>
+            <strong>Feel.</strong> Slow, weightless, quiet, and vast. Use a minimal interface, with a
+            small readout of current distance and scale.
+          </p>
+        </blockquote>
+      </div>
+      <button id="enter" autofocus>
+        Begin flight <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+      </button>
+    </dialog>
     <dialog class="glass" id="guide">
       <button class="round" id="close" aria-label="Close controls">
         <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></svg>
@@ -120,6 +165,7 @@
         Pinch to fly on touchscreens. Choose a point on the scale to visit it, or press play to resume
         the outward journey.
       </p>
+      <button id="about">About Parallax &amp; original prompt</button>
       <button id="home">Return to Earth</button>
     </dialog>
     <script type="module" src="/src/main.ts"></script>

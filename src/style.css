@@ -584,3 +584,118 @@ button {
 button > svg {
   pointer-events: none;
 }
+
+#intro {
+  width: min(540px, 92vw);
+  max-height: 90dvh;
+  padding: clamp(20px, 4vw, 32px);
+  border-radius: 26px;
+  background: linear-gradient(145deg, #122238e8, #070f1ef2);
+  color: #f1f7ff;
+  box-shadow: 0 22px 100px #01061166;
+  line-height: 1.55;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#intro[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#intro::backdrop {
+  background: #030b1a55;
+}
+#intro h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 27px;
+  letter-spacing: -0.04em;
+  font-weight: 510;
+  margin: 0;
+}
+#intro p {
+  margin: 12px 0 0;
+}
+#description + p {
+  color: #c0cfe0;
+  font-size: 13px;
+}
+#intro h2 {
+  font-size: 11px;
+  font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #acdfff;
+  margin: 22px 0 0;
+}
+#intro blockquote {
+  background: #0004;
+  border: 1px solid #deefff24;
+  border-radius: 14px;
+  margin: 0;
+  padding: 16px;
+  font-size: 13px;
+  color: #d5e0ef;
+  max-height: 32dvh;
+  min-height: 100px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #93acc580 transparent;
+  scrollbar-width: thin;
+}
+#intro blockquote p:first-child {
+  margin: 0;
+}
+#intro strong {
+  color: white;
+  font-weight: 580;
+}
+#enter {
+  flex: none;
+  height: 44px;
+  background: #eef7ff;
+  color: #0a1728;
+  border-radius: 24px;
+  font-weight: 550;
+  gap: 9px;
+}
+#enter:hover {
+  background: #cbedff;
+}
+#enter svg {
+  width: 17px;
+}
+#about {
+  color: #acdfff;
+  margin: 0 auto 14px;
+  padding: 5px;
+}
+#about:hover {
+  text-decoration: underline;
+}
+body:has(#intro[open]) :is(main, #labels) {
+  visibility: hidden;
+}
+.intro-copy {
+  display: contents;
+}
+@media (max-height: 550px), (max-width: 380px) and (max-height: 660px) {
+  .intro-copy {
+    display: block;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  #intro h2 {
+    margin-bottom: 10px;
+  }
+  #intro {
+    padding: 16px;
+    gap: 8px;
+  }
+  #intro blockquote {
+    max-height: none;
+    overflow: visible;
+    min-height: auto;
+  }
+}

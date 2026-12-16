@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 const allowedHosts = ['6c8f7a9960b88191a543050ece6d3c4f--3000--preview.chatgpt.site']
 
 export default defineConfig({
-  // Deliver the UI and its listeners together in the first authenticated response.
+  // Deliver the UI and its listeners together in the first response.
   build: {
     rolldownOptions: { output: { codeSplitting: false } },
   },

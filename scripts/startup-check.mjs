@@ -1,6 +1,5 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
   args: ['--enable-unsafe-swiftshader'],
@@ -8,15 +7,6 @@ const browser = await chromium.launch({
 try {
   const url = process.env.TEST_URL || 'http://127.0.0.1:3000/'
   const options = { viewport: { width: 880, height: 600 } }
-  if (process.env.LOGIN_FILE) {
-    const [site, user, pass] = readFileSync(process.env.LOGIN_FILE, 'utf8').trim().split('\n')
-    assert.equal(new URL(url).origin, new URL(site).origin)
-    options.httpCredentials = {
-      origin: new URL(site).origin,
-      username: user.split(': ')[1],
-      password: pass.split(': ')[1],
-    }
-  }
   const page = await browser.newPage(options)
   page.setDefaultTimeout(15000)
   const errors = []
@@ -35,6 +25,7 @@ try {
   })
   const begin = Date.now()
   await page.goto(url, { waitUntil: 'commit' })
+  await page.locator('#enter').click()
   await page.locator('#help').click()
   assert(await page.locator('#guide').isVisible())
   assert(pending > 0)

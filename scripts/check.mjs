@@ -26,6 +26,10 @@ try {
   } else {
     await page.goto(url, { waitUntil: 'load' })
   }
+  await page.waitForSelector('#intro[open]')
+  await page.keyboard.press('End')
+  assert.equal(await page.textContent('[aria-current]'), 'Earth surface')
+  await page.click('#enter')
   if (process.env.TEST_CAPTURE) {
     await page.waitForSelector('#scale button')
     await page.screenshot({ path: process.env.TEST_CAPTURE })
@@ -44,7 +48,11 @@ try {
   await page.click('#play')
   await waitForStop('Earth surface')
   await page.click('#help')
-  assert(await page.locator('dialog').isVisible())
+  assert(await page.locator('#guide').isVisible())
+  await page.keyboard.press('Escape')
+  await page.click('#help')
+  await page.click('#about')
+  await page.waitForSelector('#intro[open]')
   await page.keyboard.press('Escape')
   await page.click('#audio')
   assert.equal(await page.getAttribute('#audio', 'aria-pressed'), 'true')

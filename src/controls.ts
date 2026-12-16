@@ -70,6 +70,17 @@ export function controls(f: Flight, canvas: HTMLCanvasElement) {
     return button
   })
   const guide = $('guide') as HTMLDialogElement
+  const intro = $('intro') as HTMLDialogElement
+  intro.showModal()
+  $('enter').onclick = () => intro.close()
+  $('about').onclick = () => {
+    guide.close()
+    $('enter').firstChild!.textContent = 'Back to flight '
+    intro.showModal()
+    intro.scrollTop = 0
+    intro.querySelector('.intro-copy')!.scrollTop = 0
+    intro.querySelector('blockquote')!.scrollTop = 0
+  }
   function help() {
     f.blur()
     guide.showModal()
@@ -166,7 +177,7 @@ export function controls(f: Flight, canvas: HTMLCanvasElement) {
     f.wheel(clamp(e.deltaY * (e.deltaMode === 1 ? 22 : e.deltaMode === 2 ? 300 : 1), -420, 420))
   }
   window.addEventListener('keydown', (e) => {
-    if (e.altKey || e.metaKey || e.ctrlKey || guide.open) return
+    if (e.altKey || e.metaKey || e.ctrlKey || guide.open || intro.open) return
     if (
       e.code === 'Space' &&
       e.target instanceof HTMLButtonElement &&
@@ -207,7 +218,7 @@ export function controls(f: Flight, canvas: HTMLCanvasElement) {
     last = -1,
     lastTarget: number | null = null
   return (dt: number) => {
-    if (!guide.open) f.update(dt)
+    if (!guide.open && !intro.open) f.update(dt)
     if (f.moving !== wasPlaying) {
       title($('play'), f.moving ? 'Pause flight' : 'Play ascent')
       $('playIcon').setAttribute(
