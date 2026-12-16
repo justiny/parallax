@@ -29,6 +29,15 @@ function measure(distance: number) {
 }
 
 export function controls(f: Flight, canvas: HTMLCanvasElement) {
+  const graphics = $('graphics') as HTMLSelectElement
+  const introGraphics = $('intro-graphics') as HTMLSelectElement
+  for (const option of graphics.options) introGraphics.add(new Option(option.text, option.value))
+  graphics.onchange = () => {
+    introGraphics.value = graphics.value
+  }
+  introGraphics.onchange = () => {
+    graphics.value = introGraphics.value
+  }
   bindHole()
   const buttons = stops.map(({ name }, i) => {
     const button = document.createElement('button')

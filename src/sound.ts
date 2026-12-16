@@ -197,7 +197,7 @@ export function audio() {
     engine?.mix(index, Number(level.value))
     for (const b of buttons) {
       b.setAttribute('aria-pressed', String(index !== 5 && Number(level.value) > 0))
-      b.title = 'Sound · ' + modes[index]
+      b.title = 'Sound and graphics · ' + modes[index]
     }
   }
   level.oninput = () => apply(live.selectedIndex)

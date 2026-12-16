@@ -987,3 +987,33 @@ body:has(#intro[open]) :is(main, #labels) {
     margin-top: 10px;
   }
 }
+
+.preferences {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.preferences .sound-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.preferences select {
+  width: 100%;
+}
+#intro .preferences {
+  flex: none;
+}
+#mix {
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+}
+#mix select {
+  width: 135px;
+}
+@media (max-width: 380px) {
+  .preferences select {
+    padding: 7px 4px;
+    font-size: 12px;
+  }
+}

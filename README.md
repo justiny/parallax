@@ -32,6 +32,8 @@ The suit mix imagines sounds inside a pressurized helmet. Air circulation, breat
 
 ## Rendering
 
+Select **Graphics** on the opening dialog or open the waveform menu in flight. **Auto** adjusts resolution to the device and tracks the black hole and the rest of the flight separately. **High detail** favors display resolution over frame rate. It renders at up to twice the CSS dimensions, capped at 5.76 megapixels on hardware. Software rendering uses smaller budgets in both modes, especially when the camera moves.
+
 - The camera uses kilometer coordinates and a quaternion orientation. Scale changes follow a logarithmic curve. Manual velocity is damped and adapts to the nearest modeled surface.
 - The opening terrain comes from elevation tiles around Mont Blanc. A displacement mesh, integrated valley fog, exponential Rayleigh and Mie scattering approximations, and a spherical Earth shader overlap during ascent.
 - Planet shaders, orbital paths, stellar particle fields, spiral galaxies and filament volumes share the same camera. Separate local units keep large distances out of the GPU depth buffer.
@@ -77,6 +79,6 @@ Drag to orbit or toggle **Look around** to turn in place. Scroll, pinch, press W
 
 The simulation assumes a non-spinning black hole of 4.3 million solar masses. It uses a fourth-order Runge–Kutta solver for the null orbit equation in Schwarzschild geometry. Each fragment traces a past-directed ray, sampling a procedural gas volume from 3 to 11 Rₛ and a star panorama with an added near-aligned source. The photon sphere lies at 1.5 Rₛ. A narrow analytic highlight at the critical impact parameter of 3√3/2 Rₛ supplements the finite ray steps.
 
-The disk uses circular orbital velocities, a frequency shift for the observer and emitter, and fourth-power bolometric beaming with illustrative colors. The camera orbit is a sequence of viewpoints. Disk motion and the exterior descent are accelerated. The final radial plunge follows free fall from rest at infinity, with roughly 28 seconds of simulated proper time inside the horizon. The interior is a theoretical extrapolation that fades out before the singularity.
+The disk shader samples a thin, hot midplane at each ray crossing and integrates the surrounding gas vertically. It filters narrow filaments and compact background stars at their projected size. The disk uses circular orbital velocities, a frequency shift for the observer and emitter, and fourth-power bolometric beaming with illustrative colors. The camera orbit is a sequence of viewpoints. Disk motion and the exterior descent are accelerated. The final radial plunge follows free fall from rest at infinity, with roughly 28 seconds of simulated proper time inside the horizon. The interior is a theoretical extrapolation that fades out before the singularity.
 
-Run `node scripts/tour-check.mjs` to verify guided playback and all six audio settings. Run `node scripts/hole-check.mjs` against the Vite development server to test the encounter, including the one-way crossing. Use `TEST_URL` to specify a different development port.
+Run `node scripts/graphics-check.mjs` in software Chromium to check both detail settings and high-DPI resizing. Run `node scripts/tour-check.mjs` to verify guided playback and all six audio settings. Run `node scripts/hole-check.mjs` against the Vite development server to test the encounter, including the one-way crossing. Use `TEST_URL` to specify a different development port.

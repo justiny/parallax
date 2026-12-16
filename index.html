@@ -30,9 +30,9 @@
           <button
             class="round glass"
             id="audio"
-            aria-label="Sound options"
+            aria-label="Sound and graphics"
             aria-pressed="false"
-            title="Sound options"
+            title="Sound and graphics"
           >
             <svg viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4" /></svg>
           </button>
@@ -92,7 +92,7 @@
         <button class="glass" id="leave">Journey</button>
         <div id="identity">Sagittarius A*<small>Milky Way · 4.3 million suns</small></div>
         <div class="utilities">
-          <button class="glass" id="helmet" aria-label="Sound options">
+          <button class="glass" id="helmet" aria-label="Sound and graphics">
             <svg viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4" /></svg>
           </button>
           <button
@@ -130,6 +130,13 @@
       <label class="sound-row"
         >Volume<input id="volume" type="range" min="0" max="1" step=".01" value=".6"
       /></label>
+      <label class="sound-row"
+        >Graphics<select id="graphics">
+          <option value="auto">Auto</option>
+          <option value="high">High detail</option>
+        </select></label
+      >
+      <p>High detail keeps the image sharp during motion and can lower the frame rate.</p>
       <p>Suit audio blends breathing, a heartbeat and filtered air with a tone that tracks the disk.</p>
     </aside>
     <dialog id="intro" class="glass" aria-labelledby="intro-title" aria-describedby="description">
@@ -174,7 +181,10 @@
           </p>
         </blockquote>
       </div>
-      <label class="sound-row">Soundtrack<select id="intro-sound"></select></label>
+      <div class="preferences">
+        <label class="sound-row">Soundtrack<select id="intro-sound"></select></label>
+        <label class="sound-row">Graphics<select id="intro-graphics"></select></label>
+      </div>
       <div id="routes">
         <button id="enter" autofocus>
           Begin flight

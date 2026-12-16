@@ -9,7 +9,7 @@ import { solar } from './solar'
 
 export function startScene(canvas: HTMLCanvasElement, flight: Flight, input: (dt: number) => void) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' })
-  const gl = renderer.getContext()
+  const gl = renderer.getContext() as WebGL2RenderingContext
   const info = gl.getExtension('WEBGL_debug_renderer_info')
   const software = !!info && /swiftshader|llvmpipe/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))
   const scene = new T.Scene()
@@ -19,22 +19,21 @@ export function startScene(canvas: HTMLCanvasElement, flight: Flight, input: (dt
   const terrain = makeEarth(scene, noise, software, flight)
   const cosmos = deepSpace(scene)
   const planets = solar(scene, flight)
-  let resolution = software ? 0.84 : 1
+  const graphics = document.querySelector<HTMLSelectElement>('#graphics')!
+  // Don't carry a costly lens frame's resolution penalty into the rest of the journey.
+  const scales = { flight: 1, lens: 1 }
+  let mode: keyof typeof scales = 'flight'
+  let high = false
   const core = galaxies[0].pos
   const eye = new T.Vector3(),
     up = new T.Vector3(),
     turn = new T.Quaternion(),
     view = new T.Matrix4()
-  let lensMode = false
+
   function resize() {
     camera.aspect = innerWidth / innerHeight
     camera.fov = Math.min(98, Math.max(56, (2 * Math.atan(0.415 / camera.aspect) * 180) / Math.PI))
     camera.updateProjectionMatrix()
-    const budget = Math.sqrt(
-      (software ? 1380000 : lensMode ? 1250000 : 2700000) / (innerWidth * innerHeight)
-    )
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, budget) * resolution)
-    renderer.setSize(innerWidth, innerHeight, false)
   }
   window.addEventListener('resize', resize)
   resize()
@@ -53,49 +52,72 @@ export function startScene(canvas: HTMLCanvasElement, flight: Flight, input: (dt
     time = 0,
     average = 0.02,
     samples = 0
+  function updateSize(dt: number, now: number) {
+    const nextMode = hole.alpha > 0 ? 'lens' : 'flight'
+    const detail = graphics.value === 'high'
+    if (mode !== nextMode || high !== detail) {
+      mode = nextMode
+      high = detail
+      samples = 0
+      average = 0.02
+    }
+    const area = innerWidth * innerHeight
+    const ratio = (budget: number) => Math.min(devicePixelRatio, 2, Math.sqrt(budget / area))
+    let target: number
+    if (software) {
+      // Keep the input loop responsive on CPU renderers. Apply the pixel
+      // budget once, even when the viewport already exceeds the budget.
+      const direct = now - lastInput < 800
+      if (mode === 'lens') {
+        const moving = direct || hole.guided || hole.auto || hole.plunging
+        const budget = high ? (moving ? 145_000 : 380_000) : moving ? 58_000 : 180_000
+        target = ratio(budget)
+      } else {
+        const moving = direct || flight.destination !== null || flight.accelerating
+        target = high
+          ? ratio(1_600_000)
+          : ratio(1_600_000) * (moving ? 0.52 : !flight.moving ? 1 : flight.height < 45 ? 0.94 : 0.84)
+      }
+    } else if (high) {
+      target = ratio(5_760_000)
+    } else {
+      // Reduce resolution only after sustained slow frames. Recover it as
+      // soon as the device has headroom, preserving fine lines on fast GPUs.
+      average = average * 0.9 + dt * 0.1
+      if (++samples >= 24) {
+        if (average > 0.042) scales[mode] = Math.max(0.55, scales[mode] - 0.1)
+        if (average < 0.026) scales[mode] = Math.min(1, scales[mode] + 0.08)
+        samples = 0
+      }
+      target = ratio(mode === 'lens' ? 3_200_000 : 4_000_000) * scales[mode]
+    }
+    if (
+      target !== renderer.getPixelRatio() ||
+      canvas.width !== Math.floor(innerWidth * target) ||
+      canvas.height !== Math.floor(innerHeight * target)
+    ) {
+      renderer.setDrawingBufferSize(innerWidth, innerHeight, target)
+    }
+  }
+  let pending: WebGLSync | null = null
   function frame(now: number) {
     const elapsed = (now - last) / 1000
     const dt = last ? Math.min(software ? 0.35 : 0.16, elapsed) : 0
     time += dt
     last = now
     input(dt)
-    if (lensMode !== hole.alpha > 0) {
-      lensMode = hole.alpha > 0
-      resize()
+    // Avoid queuing expensive software ray traces ahead of input and UI work.
+    if (pending) {
+      if (gl.clientWaitSync(pending, 0, 0) === gl.TIMEOUT_EXPIRED) {
+        requestAnimationFrame(frame)
+        return
+      }
+      gl.deleteSync(pending)
+      pending = null
     }
+    updateSize(dt, now)
     camera.quaternion.copy(flight.rotation)
     const pixels = 0.5 * innerHeight * camera.projectionMatrix.elements[5]
-    average = average * 0.9 + dt * 0.1
-    if (software && hole.alpha === 0) {
-      const direct =
-        performance.now() - lastInput < 850 || flight.destination !== null || flight.accelerating
-      const target = direct ? 0.43 : !flight.moving ? 1 : flight.height < 45 ? 0.9 : 0.8
-      if (resolution !== target) {
-        resolution = target
-        resize()
-      }
-    } else if (!software && ++samples >= 36) {
-      const before = resolution
-      if (average > 0.043) resolution = Math.max(lensMode ? 0.38 : 0.6, resolution - 0.13)
-      if (average < 0.021) resolution = Math.min(1, resolution + 0.08)
-      if (before !== resolution) resize()
-      samples = 0
-    }
-    if (hole.alpha > 0 && software) {
-      const target = Math.min(
-        0.7,
-        Math.sqrt(
-          (hole.guided || hole.auto || hole.plunging || performance.now() - lastInput < 700
-            ? 36000
-            : 150000) /
-            (innerWidth * innerHeight)
-        )
-      )
-      if (resolution !== target) {
-        resolution = target
-        resize()
-      }
-    }
     if (hole.alpha < 1) {
       terrain(flight.position, time)
       eye.copy(flight.position)
@@ -109,7 +131,10 @@ export function startScene(canvas: HTMLCanvasElement, flight: Flight, input: (dt
       planets(camera, pixels)
       renderer.render(scene, camera)
     }
-    if (hole.alpha > 0) drawHole(renderer)
+    if (hole.alpha > 0) {
+      drawHole(renderer)
+      if (software) pending = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)
+    }
     requestAnimationFrame(frame)
   }
   requestAnimationFrame(frame)

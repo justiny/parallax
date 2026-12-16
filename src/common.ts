@@ -58,6 +58,8 @@ export function map(name: string) {
     setTimeout(load, 1400)
   } else load()
   texture.wrapS = T.RepeatWrapping
+  // Keep oblique surface detail at the limb of a planet.
+  if (name !== '2k_stars_milky_way') texture.anisotropy = 4
   textures.set(name, texture)
   return texture
 }
