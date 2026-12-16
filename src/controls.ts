@@ -1,3 +1,4 @@
+import { hole, bindHole } from './hole'
 import { AU, LIMIT, LY, clamp } from './common'
 import { Flight } from './flight'
 import { level, stops } from './atlas'
@@ -59,6 +60,7 @@ function audio() {
   }
 }
 export function controls(f: Flight, canvas: HTMLCanvasElement) {
+  bindHole()
   const buttons = stops.map(({ name }, i) => {
     const button = document.createElement('button')
     const label = document.createElement('span')
@@ -164,6 +166,11 @@ export function controls(f: Flight, canvas: HTMLCanvasElement) {
       dy = e.clientY - old[1]
     pointers.set(e.pointerId, [e.clientX, e.clientY])
     moved += Math.abs(dx) + Math.abs(dy)
+    if (hole.active) {
+      if (oldSpan) hole.wheel((oldSpan - span()) * 4)
+      else hole.drag(dx, dy, e.shiftKey)
+      return
+    }
     if (oldSpan) f.wheel((oldSpan - span()) * 4)
     else if (moved > 2) f.drag(dx, dy)
   }
@@ -174,10 +181,11 @@ export function controls(f: Flight, canvas: HTMLCanvasElement) {
   canvas.onlostpointercapture = (e) => pointers.delete(e.pointerId)
   canvas.onwheel = (e) => {
     e.preventDefault()
+    if (hole.active) return hole.wheel(e.deltaY * (e.deltaMode === 1 ? 22 : 1))
     f.wheel(clamp(e.deltaY * (e.deltaMode === 1 ? 22 : e.deltaMode === 2 ? 300 : 1), -420, 420))
   }
   window.addEventListener('keydown', (e) => {
-    if (e.altKey || e.metaKey || e.ctrlKey || guide.open || intro.open) return
+    if (hole.active || e.altKey || e.metaKey || e.ctrlKey || guide.open || intro.open) return
     if (
       e.code === 'Space' &&
       e.target instanceof HTMLButtonElement &&
@@ -218,6 +226,11 @@ export function controls(f: Flight, canvas: HTMLCanvasElement) {
     last = -1,
     lastTarget: number | null = null
   return (dt: number) => {
+    hole.update(dt)
+    if (hole.active) {
+      f.blur()
+      return
+    }
     if (!guide.open && !intro.open) f.update(dt)
     if (f.moving !== wasPlaying) {
       title($('play'), f.moving ? 'Pause flight' : 'Play ascent')

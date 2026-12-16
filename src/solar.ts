@@ -1,3 +1,4 @@
+import { hole } from './hole'
 import * as T from 'three'
 import { AU, LY, R, V, logRange, map, range, shader } from './common'
 import {
@@ -158,6 +159,9 @@ export function solar(scene: T.Scene, flight: Flight) {
     return { p, isStar, globe, flare, rings }
   })
   galaxies.forEach(mark)
+  const center = { name: 'Sagittarius A*', pos: galaxies[0].pos, r: 0 }
+  mark(center)
+  hitTargets.get(center)!.onclick = () => hole.enter()
   const used: number[][] = []
   const targets: { x: number; y: number; r: number; p: Body }[] = []
   let down: PointerEvent | null = null
@@ -167,13 +171,15 @@ export function solar(scene: T.Scene, flight: Flight) {
   })
   canvas.addEventListener('pointerup', (e) => {
     if (
+      hole.active ||
       !down ||
       e.pointerId !== down.pointerId ||
       Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) > 4
     )
       return
     const hit = targets.find((b) => Math.hypot(b.x - e.clientX, b.y - e.clientY) < b.r)
-    if (hit) flight.target(hit.p)
+    if (hit?.p === center) hole.enter()
+    else if (hit) flight.target(hit.p)
     down = null
   })
   const labels = (p: Body, dir: T.Vector3, camera: T.PerspectiveCamera, px: number, alpha: number) => {
@@ -301,6 +307,8 @@ export function solar(scene: T.Scene, flight: Flight) {
         throughEarth || flight.focus?.name === p.name ? 0 : labelOpacity
       )
     }
+    const coreAlpha = logRange(h, 38000 * LY, 75000 * LY) * (1 - logRange(h, 280000 * LY, 600000 * LY))
+    labels(center, center.pos.clone().sub(eye).normalize(), camera, 5, coreAlpha)
     for (const g of galaxies) {
       const v = g.pos.clone().sub(eye)
       const r = g.r / v.length()

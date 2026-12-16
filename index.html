@@ -17,6 +17,17 @@
         <div id="brand"><img src="/mark.svg" alt="" />Parallax</div>
         <div class="utilities">
           <button
+            class="glass"
+            id="black-hole"
+            aria-label="Visit Sagittarius A* black hole"
+            title="Sagittarius A* · Milky Way"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="7" />
+              <ellipse cx="12" cy="12" rx="11" ry="2" transform="rotate(-15 12 12)" /></svg
+            ><span>Black hole</span>
+          </button>
+          <button
             class="round glass"
             id="audio"
             aria-label="Enable sound"
@@ -76,12 +87,40 @@
         </div>
       </footer>
     </main>
+    <section id="encounter" hidden aria-label="Sagittarius A*">
+      <header>
+        <button class="glass" id="leave">Journey</button>
+        <div id="identity">Sagittarius A*<small>Milky Way · 4.3 million suns</small></div>
+        <button id="look" class="glass" aria-pressed="false" title="Switch between orbit and free look">
+          Look around
+        </button>
+      </header>
+      <div id="finish" hidden>End of flight<button class="glass" id="again">Fly again</button></div>
+      <footer>
+        <div id="radius">
+          <div class="overline" id="phase"></div>
+          <span id="distance"></span> <abbr title="Horizon radii from center">Rₛ</abbr>
+        </div>
+        <div id="pilot">
+          <div id="thrust" class="glass">
+            <button id="far" aria-label="Retreat" title="Hold to retreat">−</button>
+            <button id="fall" title="Free fall is irreversible after crossing 1 Rₛ">Free fall</button>
+            <button id="near" aria-label="Approach" title="Hold to approach">+</button>
+          </div>
+          <div id="tips">Drag to orbit · Scroll to fly · Horizon at 1 Rₛ</div>
+        </div>
+        <label id="optics"
+          >Doppler beaming <output id="strength">1.00×</output
+          ><input type="range" id="beaming" min="0" max="1" step=".01" value="1"
+        /></label>
+      </footer>
+    </section>
     <dialog id="intro" class="glass" aria-labelledby="intro-title" aria-describedby="description">
       <div class="intro-copy">
         <h1 id="intro-title"><img src="/mark.svg" alt="" width="36" height="36" />Parallax</h1>
         <p id="description">
           Fly from the French Alps to the edge of the observable universe in about two minutes. Follow
-          the guided ascent or steer your own course.
+          the guided ascent or take a detour to the black hole at the center of the Milky Way.
         </p>
         <p>
           OpenAI Codex built this experience with GPT-6 in a cloud workspace. The flight illustrates
@@ -117,9 +156,13 @@
           </p>
         </blockquote>
       </div>
-      <button id="enter" autofocus>
-        Begin flight <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
-      </button>
+      <div id="routes">
+        <button id="enter" autofocus>
+          Begin flight
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+        </button>
+        <button id="shortcut">Black hole</button>
+      </div>
     </dialog>
     <dialog class="glass" id="guide">
       <button class="round" id="close" aria-label="Close controls">

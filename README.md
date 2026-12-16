@@ -60,3 +60,19 @@ OpenAI Codex, powered by GPT-6, built Parallax in a Codex Cloud workspace runnin
 > **Control.** The user has six degrees of freedom. Scroll or W/S moves forward and back, and drag looks around. Speed is proportional to distance from the nearest object, so movement feels consistent at every scale. Motion has inertia and eases to a stop. Choosing an object gently curves the path toward it. The user can reverse at any time and return to Earth.
 >
 > **Feel.** Slow, weightless, quiet, and vast. Use a minimal interface, with a small readout of current distance and scale.
+
+## Sagittarius A*
+
+Choose **Black hole** in the introduction or toolbar, or select **Sagittarius A*** at the center of the Milky Way. This optional excursion pauses the original journey. The approach settles into a hover at 14 horizon radii. The camera pans as the shadow grows to keep its edge in view.
+
+Drag to orbit or toggle **Look around** to turn in place. Scroll, pinch, press W/S or hold +/− to approach or retreat. A/D and R/F change the orbit. The arrow keys turn the view. Press Space to hover. Set Doppler beaming to 1× for the full effect or lower it to compare the two sides of the disk. H hides the interface.
+
+**Free fall** switches to an infalling observer. You can still hover or retreat until the radius reaches 1 Rₛ. Holding W all the way in also triggers the plunge. Inside the horizon you can turn but cannot stop or reverse. After the fade, replay the encounter or exit to the paused journey.
+
+### Model and limits
+
+The simulation assumes a non-spinning black hole of 4.3 million solar masses. It uses a fourth-order Runge–Kutta solver for the null orbit equation in Schwarzschild geometry. Each fragment traces a past-directed ray, sampling a procedural gas volume from 3 to 11 Rₛ and a star panorama with an added near-aligned source. The photon sphere lies at 1.5 Rₛ. A narrow analytic highlight at the critical impact parameter of 3√3/2 Rₛ supplements the finite ray steps.
+
+The disk uses circular orbital velocities, a frequency shift for the observer and emitter, and fourth-power bolometric beaming with illustrative colors. The camera orbit is a sequence of viewpoints. Disk motion and the exterior descent are accelerated. The final radial plunge follows free fall from rest at infinity, with roughly 28 seconds of simulated proper time inside the horizon. The interior is a theoretical extrapolation that fades out before the singularity.
+
+Run `node scripts/hole-check.mjs` against the Vite development server to test the encounter, including the one-way crossing. Use `TEST_URL` to specify a different development port.

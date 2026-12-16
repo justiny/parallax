@@ -1,3 +1,4 @@
+import { hole, lens } from './hole'
 import * as T from 'three'
 import { turbulence } from './common'
 import type { Flight } from './flight'
@@ -12,15 +13,20 @@ export function startScene(canvas: HTMLCanvasElement, flight: Flight, input: (dt
   const software = !!info && /swiftshader|llvmpipe/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))
   const scene = new T.Scene()
   const camera = new T.PerspectiveCamera(56, 1, 0.008, 1e5)
-  const terrain = makeEarth(scene, turbulence(), software, flight)
+  const noise = turbulence()
+  const drawHole = lens(noise)
+  const terrain = makeEarth(scene, noise, software, flight)
   const cosmos = deepSpace(scene)
   const planets = solar(scene, flight)
   let resolution = software ? 0.84 : 1
+  let lensMode = false
   function resize() {
     camera.aspect = innerWidth / innerHeight
     camera.fov = Math.min(98, Math.max(56, (2 * Math.atan(0.415 / camera.aspect) * 180) / Math.PI))
     camera.updateProjectionMatrix()
-    const budget = Math.sqrt((software ? 1380000 : 2700000) / (innerWidth * innerHeight))
+    const budget = Math.sqrt(
+      (software ? 1380000 : lensMode ? 1250000 : 2700000) / (innerWidth * innerHeight)
+    )
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2, budget) * resolution)
     renderer.setSize(innerWidth, innerHeight, false)
   }
@@ -47,10 +53,14 @@ export function startScene(canvas: HTMLCanvasElement, flight: Flight, input: (dt
     time += dt
     last = now
     input(dt)
+    if (lensMode !== hole.alpha > 0) {
+      lensMode = hole.alpha > 0
+      resize()
+    }
     camera.quaternion.copy(flight.rotation)
     const pixels = 0.5 * innerHeight * camera.projectionMatrix.elements[5]
     average = average * 0.9 + dt * 0.1
-    if (software) {
+    if (software && hole.alpha === 0) {
       const direct =
         performance.now() - lastInput < 850 || flight.destination !== null || flight.accelerating
       const target = direct ? 0.43 : !flight.moving ? 1 : flight.height < 45 ? 0.9 : 0.8
@@ -58,17 +68,33 @@ export function startScene(canvas: HTMLCanvasElement, flight: Flight, input: (dt
         resolution = target
         resize()
       }
-    } else if (++samples >= 36) {
+    } else if (!software && ++samples >= 36) {
       const before = resolution
-      if (average > 0.043) resolution = Math.max(0.6, resolution - 0.13)
+      if (average > 0.043) resolution = Math.max(lensMode ? 0.38 : 0.6, resolution - 0.13)
       if (average < 0.021) resolution = Math.min(1, resolution + 0.08)
       if (before !== resolution) resize()
       samples = 0
     }
-    terrain(flight.position, time)
-    cosmos(flight.position, pixels * renderer.getPixelRatio())
-    planets(camera, pixels)
-    renderer.render(scene, camera)
+    if (hole.alpha > 0 && software) {
+      const target = Math.min(
+        0.7,
+        Math.sqrt(
+          (hole.auto || hole.plunging || performance.now() - lastInput < 700 ? 36000 : 150000) /
+            (innerWidth * innerHeight)
+        )
+      )
+      if (resolution !== target) {
+        resolution = target
+        resize()
+      }
+    }
+    if (hole.alpha < 1) {
+      terrain(flight.position, time)
+      cosmos(flight.position, pixels * renderer.getPixelRatio())
+      planets(camera, pixels)
+      renderer.render(scene, camera)
+    }
+    if (hole.alpha > 0) drawHole(renderer)
     requestAnimationFrame(frame)
   }
   requestAnimationFrame(frame)

@@ -699,3 +699,216 @@ body:has(#intro[open]) :is(main, #labels) {
     min-height: auto;
   }
 }
+
+#routes {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+#routes button {
+  flex: 1;
+}
+#shortcut {
+  border: 1px solid #fff5;
+  border-radius: 26px;
+}
+#black-hole,
+#encounter button {
+  border-radius: 30px;
+  padding: 0 16px;
+  gap: 9px;
+  font-size: 13px;
+  height: 42px;
+}
+#black-hole:hover,
+#encounter button:hover,
+#shortcut:hover,
+#look[aria-pressed='true'] {
+  background: #ffffff29;
+}
+.at-hole :is(main, #labels, #shade),
+[hidden] {
+  display: none !important;
+}
+#encounter {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: 0 1px 7px #000;
+  background: linear-gradient(#0008, transparent 18%, transparent 76%, #0009);
+  transition: opacity 0.4s;
+}
+.clean #encounter {
+  opacity: 0;
+}
+#leave:before {
+  content: '←';
+  font-size: 17px;
+}
+#identity,
+#pilot,
+#finish {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+#identity {
+  letter-spacing: 0.04em;
+  font-size: 16px;
+  font-weight: 510;
+}
+#identity small,
+#tips {
+  display: block;
+  font-size: 11px;
+  margin-top: 7px;
+  color: #d1d5de;
+  letter-spacing: 0.035em;
+  font-weight: 400;
+}
+#identity small {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 9px;
+}
+#distance {
+  font-size: 34px;
+  letter-spacing: -0.035em;
+  font-weight: 380;
+  font-variant-numeric: tabular-nums;
+}
+#radius abbr {
+  font-size: 20px;
+  color: #e9c7a8;
+  text-decoration: none;
+}
+#thrust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 40px;
+  width: fit-content;
+  margin: auto;
+}
+#thrust #near,
+#thrust #far {
+  font-size: 22px;
+  width: 46px;
+  touch-action: none;
+}
+#thrust #fall {
+  width: 98px;
+  background: #f6eadd;
+  color: #1c110a;
+  font-weight: 530;
+}
+#tips {
+  margin-top: 11px;
+}
+#optics {
+  font-size: 12px;
+  pointer-events: auto;
+  width: 175px;
+}
+#strength {
+  float: right;
+  color: #ffd5aa;
+  font-variant-numeric: tabular-nums;
+}
+#beaming {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+  accent-color: #ffdbb5;
+}
+#finish {
+  top: 46%;
+  font-size: 22px;
+}
+#again {
+  margin: 20px auto;
+}
+@media (max-width: 760px) {
+  #black-hole span {
+    display: none;
+  }
+  #black-hole {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  #encounter button {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  #identity {
+    top: 58px;
+    font-size: 14px;
+  }
+  #radius,
+  #optics {
+    position: absolute;
+    bottom: calc(100% + 20px);
+  }
+  #distance {
+    font-size: 26px;
+  }
+  #optics {
+    right: 0;
+    width: 140px;
+    font-size: 11px;
+  }
+  #tips {
+    font-size: 10px;
+  }
+}
+@media (max-height: 480px) {
+  #identity {
+    top: 0;
+  }
+  #identity small,
+  #tips {
+    display: none;
+  }
+  #encounter footer {
+    bottom: 5px;
+  }
+  #radius,
+  #optics {
+    bottom: 10px;
+  }
+  #optics {
+    width: 130px;
+  }
+  #encounter header {
+    top: 10px;
+  }
+}
+#thrust #fall {
+  text-shadow: none;
+}
+.clean #optics {
+  pointer-events: none;
+}
+@media (max-width: 380px) {
+  #routes button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #brand {
+    letter-spacing: 0.12em;
+    gap: 4px;
+  }
+  .utilities {
+    gap: 4px;
+  }
+  #optics {
+    width: 125px;
+  }
+  #phase {
+    letter-spacing: 0.09em;
+  }
+}
