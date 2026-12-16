@@ -1,6 +1,6 @@
 # Parallax
 
-Parallax is an interactive WebGL 2 flight from a ridge in the French Alps to the edge of the observable universe. The opening dialog shows the original prompt and how the experience was built. Choose **Begin flight** to dismiss it. Reopen it from the flight controls (?) at any time. The guided flight starts about 255 m above the terrain at 2,675 m above sea level. It takes about two and a half minutes at normal speed. Browsers requesting reduced motion start paused.
+Parallax is an interactive WebGL 2 flight from a ridge in the French Alps to the edge of the observable universe. The flight opens directly over the Alps. Find the original prompt and build details under **? → About Parallax & original prompt**. The guided flight starts about 255 m above the terrain at 2,675 m above sea level. It takes about two and a half minutes at normal speed. Browsers requesting reduced motion start paused.
 
 ## Open without a server
 
@@ -26,13 +26,13 @@ With Node.js 22.12 or newer, run `npm ci`, then `npm run dev` and open [the loca
 | Home / End | Return to the launch site or fly to the observable limit. |
 | H / ? | Hide the interface or open the controls guide. |
 
-At the end of the outward journey, play starts a return flight. The speed selector covers 0.25× to 4×. Choose a soundtrack before launch or use the waveform button during either flight. **Drift** layers slowly changing chords and **Glass** plays a stereo bell melody. Each can play alone or with suit audio. **Suit only** and **Silence** are also available.
+At the end of the outward journey, play starts a return flight. The speed selector covers 0.25× to 4×. Sound begins with the first flight interaction. Use the waveform button to choose a soundtrack. **Drift** layers slowly changing chords and **Glass** plays a stereo bell melody. Each can play alone or with suit audio. **Suit only** and **Silence** are also available.
 
 The suit mix imagines sounds inside a pressurized helmet. Air circulation, breathing and a double heartbeat accompany an instrument tone that pans and shifts in pitch with a modeled patch of orbiting gas. Vacuum carries no external sound. The Web Audio score is generated locally and begins on user interaction.
 
 ## Rendering
 
-Select **Graphics** on the opening dialog or open the waveform menu in flight. **Auto** adjusts resolution to the device and tracks the black hole and the rest of the flight separately. **High detail** favors display resolution over frame rate. It renders at up to twice the CSS dimensions, capped at 5.76 megapixels on hardware. Software rendering uses smaller budgets in both modes, especially when the camera moves.
+Select **Graphics** in the waveform menu during flight. **Auto** adjusts resolution to the device and tracks the black hole and the rest of the flight separately. **High detail** favors display resolution over frame rate. It renders at up to twice the CSS dimensions, capped at 5.76 megapixels on hardware. Software rendering uses smaller budgets in both modes, especially when the camera moves.
 
 - The camera uses kilometer coordinates and a quaternion orientation. Scale changes follow a logarithmic curve. Manual velocity is damped and adapts to the nearest modeled surface.
 - The opening terrain comes from elevation tiles around Mont Blanc. A displacement mesh, integrated valley fog, exponential Rayleigh and Mie scattering approximations, and a spherical Earth shader overlap during ascent.

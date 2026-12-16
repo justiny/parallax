@@ -23,7 +23,7 @@ try {
     }
   })
   await p.goto(process.env.TEST_URL || 'http://localhost:3000')
-  await p.click('#enter')
+  await p.waitForSelector('#scale button')
   await p.click('#play')
   await p.click('#rate')
   await p.click('#speeds button:last-child')

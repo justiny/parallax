@@ -201,8 +201,15 @@ export function audio() {
     }
   }
   level.oninput = () => apply(live.selectedIndex)
-  for (const id of ['enter', 'shortcut'])
-    el(id).addEventListener('click', () => apply(intro.selectedIndex))
+  // Browsers require a user gesture for audio, even when the flight starts automatically.
+  function startSound() {
+    if (!engine) apply(live.selectedIndex)
+  }
+  for (const id of ['space', 'play', 'black-hole', 'shortcut', 'scale', 'prev', 'next'])
+    el(id).addEventListener('click', startSound)
+  window.addEventListener('keydown', (event) => {
+    if (event.target === document.body && ['Space', 'KeyW', 'KeyS'].includes(event.code)) startSound()
+  })
   for (const b of buttons)
     b.onclick = () => {
       panel.hidden = !panel.hidden

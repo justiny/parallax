@@ -13,7 +13,7 @@ try {
   })
   p.on('pageerror', (e) => errors.push(e.message))
   await p.goto(process.env.TEST_URL || 'http://localhost:3000')
-  await p.click('#shortcut')
+  await p.click('#black-hole')
   await p.evaluate(async () => {
     const moduleURL = performance
       .getEntriesByType('resource')

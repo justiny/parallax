@@ -51,11 +51,9 @@ export function controls(f: Flight, canvas: HTMLCanvasElement) {
   })
   const guide = $('guide') as HTMLDialogElement
   const intro = $('intro') as HTMLDialogElement
-  intro.showModal()
   $('enter').onclick = () => intro.close()
   $('about').onclick = () => {
     guide.close()
-    $('enter').firstChild!.textContent = 'Back to flight '
     intro.showModal()
     intro.scrollTop = 0
     intro.querySelector('.intro-copy')!.scrollTop = 0

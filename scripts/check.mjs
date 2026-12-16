@@ -26,10 +26,11 @@ try {
   } else {
     await page.goto(url, { waitUntil: 'load' })
   }
-  await page.waitForSelector('#intro[open]')
-  await page.keyboard.press('End')
-  assert.equal(await page.textContent('[aria-current]'), 'Earth surface')
-  await page.click('#enter')
+  await page.waitForSelector('#scale button')
+  assert.equal(await page.locator('dialog[open]').count(), 0)
+  await page.waitForFunction(
+    () => Number(document.querySelector('#amount').textContent.replace(',', '')) > 2675
+  )
   if (process.env.TEST_CAPTURE) {
     await page.waitForSelector('#scale button')
     await page.screenshot({ path: process.env.TEST_CAPTURE })
@@ -53,7 +54,9 @@ try {
   await page.click('#help')
   await page.click('#about')
   await page.waitForSelector('#intro[open]')
-  await page.keyboard.press('Escape')
+  await page.keyboard.press('End')
+  assert.equal(await text('[aria-current]'), 'Earth surface')
+  await page.click('#enter')
   await page.click('#audio')
   assert.equal(await page.getAttribute('#audio', 'aria-pressed'), 'true')
   await page.click('#audio')

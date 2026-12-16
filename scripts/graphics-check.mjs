@@ -12,6 +12,8 @@ try {
     if (m.type() === 'error') errors.push(m.text().slice(-400))
   })
   await p.goto(process.env.TEST_URL || 'http://localhost:3000')
+  await p.click('#help')
+  await p.click('#about')
   await p.waitForSelector('#intro[open]')
   await p.selectOption('#intro-graphics', 'high')
   await p.selectOption('#intro-sound', '5')
